@@ -1,0 +1,16 @@
+Java >= 17
+Node.js >= 18
+Maven
+MySQL >= 8
+Git
+
+Frontend
+React
+Vite
+React Router
+
+Backend
+Spring Boot
+Spring Data JPA
+MySQL Connector
+Stripe Java SDK
