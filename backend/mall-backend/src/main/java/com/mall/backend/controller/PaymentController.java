@@ -16,7 +16,7 @@ public class PaymentController {
     @PostMapping("/checkout")
     public Map<String, String> checkout() throws Exception {
 
-        Stripe.apiKey = System.getenv("STRIPE_KEY");
+        Stripe.apiKey = System.getenv("STRIPE_SECRET_KEY");
 
         SessionCreateParams params =
                 SessionCreateParams.builder()

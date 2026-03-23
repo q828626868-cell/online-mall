@@ -1,188 +1,161 @@
-# 線上商城系統 (Online Mall)
+# 🛒 線上商城系統 (Online Mall)
 
-這是一個使用 **Spring Boot + React** 開發的全端電商系統練習專案。
-主要功能包含商品管理、購物車、結帳與金流整合。
+這是一個使用 **Spring Boot + React** 開發的前後端分離電商系統，實作完整購物流程，包含商品瀏覽、購物車、訂單建立與金流整合。
 
-此專案的目的是練習 **全端開發架構**，包含前後端分離、REST API、資料庫設計等。
-
----
-
-# 系統功能
-
-目前實作的功能：
-
-* 商品列表顯示
-* 新增商品
-* 刪除商品
-* 商品圖片顯示
-* 購物車系統
-* 商品數量修改
-* 移除購物車商品
-* 計算購物車總價
-* 訂單建立
-* Stripe 金流整合 (測試模式)
+本專案主要用於練習現代 Web 開發架構，涵蓋 RESTful API 設計、資料庫操作與前後端整合。
 
 ---
 
-# 使用技術
+## ✨ 系統畫面（UI）
 
-## 前端
+>（建議放截圖，會大加分）
 
-* React
-* Vite
-* React Router
-* Fetch API
+### 商品列表
+![alt text](image.png)
 
-## 後端
-
-* Java
-* Spring Boot
-* Spring Data JPA
-* Maven
-
-## 資料庫
-
-* MySQL
-
-## 其他
-
-* Docker (MySQL)
-* Stripe Payment API
+### 購物車
+![alt text](image-1.png)
 
 ---
 
-# 專案架構
+## 🚀 系統功能
 
-```
+### 商品管理
+- 商品列表顯示
+- 新增商品
+- 刪除商品
+- 商品圖片顯示
+
+### 購物車
+- 加入購物車
+- 修改商品數量
+- 移除商品
+- 即時計算總價
+
+### 訂單 / 金流
+- 建立訂單
+- Stripe 金流整合（測試模式）
+
+---
+
+## 🧰 使用技術
+
+### 前端
+- React
+- Vite
+- React Router
+- Fetch API
+
+### 後端
+- Java
+- Spring Boot
+- Spring Data JPA
+- Maven
+
+### 資料庫
+- MySQL
+
+### 其他
+- Docker（MySQL）
+- Stripe Payment API
+
+---
+
+## 📦 專案架構
+
+
 online-mall
 │
 ├─ backend
-│   ├─ controller
-│   ├─ entity
-│   ├─ repository
-│   └─ OnlineMallApplication
+│ ├─ controller
+│ ├─ entity
+│ ├─ repository
+│ └─ OnlineMallApplication
 │
 └─ mall-frontend
-    ├─ src
-    │   ├─ App.jsx
-    │   ├─ ProductsPage.jsx
-    │   ├─ CartPage.jsx
-    │   └─ AdminPage.jsx
-```
+├─ src
+│ ├─ App.jsx
+│ ├─ ProductsPage.jsx
+│ ├─ CartPage.jsx
+│ └─ AdminPage.jsx
+
 
 ---
 
-# 系統流程
+## 🔄 系統流程
 
-```
+
 商品列表
-   ↓
+↓
 加入購物車
-   ↓
+↓
 購物車
-   ↓
+↓
 結帳
-   ↓
+↓
 Stripe付款
-   ↓
+↓
 建立訂單
-```
+
 
 ---
 
-# Backend 啟動方式
+## 🐳 資料庫設定（MySQL + Docker）
 
-進入 backend 目錄：
+建議使用 Docker 快速啟動 MySQL：
 
-```
+```bash
+docker run -d \
+  --name mysql-mall \
+  -p 3306:3306 \
+  -e MYSQL_ROOT_PASSWORD=root \
+  -e MYSQL_DATABASE=onlinemall \
+  mysql:8
+資料庫連線資訊
+Host: localhost
+Port: 3306
+Database: onlinemall
+Username: root
+Password: root
+⚙️ 後端設定
+
+在 application.properties 中設定：
+
+spring.datasource.url=jdbc:mysql://localhost:3306/onlinemall
+spring.datasource.username=root
+spring.datasource.password=root
+
+spring.jpa.hibernate.ddl-auto=update
+▶️ Backend 啟動方式
 cd backend
-```
-
-執行：
-
-```
 mvn spring-boot:run
-```
 
-後端 API 會運行在：
+後端 API 預設運行於：
 
-```
 http://localhost:8080
-```
-
----
-
-# Frontend 啟動方式
-
-進入前端目錄：
-
-```
+💻 Frontend 啟動方式
 cd mall-frontend
-```
-
-安裝套件：
-
-```
 npm install
-```
-
-啟動：
-
-```
 npm run dev
-```
 
-前端會運行在：
+前端預設運行於：
 
-```
 http://localhost:5173
-```
-
----
-
-# API 範例
-
-## 商品
-
-```
+📡 API 範例
+商品
 GET /products
 POST /products
 DELETE /products/{id}
-```
-
-## 購物車
-
-```
+購物車
 GET /cart
 POST /cart
 PUT /cart/{productId}
 DELETE /cart/{productId}
-```
-
-## 訂單
-
-```
-POST /orders/checkout
-```
-
----
-
-# 未來改進
-
-未來可以增加：
-
-* 使用者登入系統
-* 訂單歷史紀錄
-* 商品搜尋
-* 商品分類
-* 管理後台
-* UI 優化
-
----
-
-# 說明
-
-本專案為學習用途。
-
-Full Stack E-commerce Demo
-Spring Boot + React + MySQL
+訂單 / 金流
+POST /payment/checkout
+📌 專案特色
+前後端分離架構（React + Spring Boot）
+RESTful API 設計
+電商完整流程實作（商品 → 購物車 → 結帳）
+Docker 快速建置資料庫環境
+第三方金流（Stripe）整合
